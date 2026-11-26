@@ -1,77 +1,94 @@
-# Triform Wellness — Website Update
+# Triform Wellness — Flow preview
 
-Plain HTML, CSS, and JavaScript. No React, npm, database, or build step.
+A React + Vite redesign of the Triform Wellness business website, with concise content, responsive layouts, and page transitions.
 
-## Latest update: online coaching pricing
+This is a separate design preview. The original GitHub repository and live website remain unchanged. Review the hosted preview before publishing this design to your own hosting.
 
-- Custom Training: **$100/month**, with a **3-month commitment**.
-- Complete Online Coaching: **$200/month**, with a **3-month commitment**.
-- `services.html#online`: supplied promo image and both plans, including features and consultation buttons.
-- `index.html`: **View coaching plans** link on the online coaching card.
-- `assets/css/coaching.css`: styles for the coaching section and pricing cards.
-- `assets/images/online-coaching.jpg`: original supplied promo image, preserved intact.
+## Run locally
 
-Follow [UPDATE-GUIDE.md](UPDATE-GUIDE.md) for the complete preview, replacement, and GitHub upload instructions. Get-started buttons use the existing consultation flow at `contact.html#consultation`.
-
-The service-tab script also supports links directly into the coaching pricing section.
-
-## Preview on your computer
-
-Open `index.html` in a browser, or use VS Code’s Live Server extension. To preview with Python, run `python -m http.server 8000` inside this folder and open `http://localhost:8000`.
-
-## Update your existing GitHub website
-
-1. Extract this ZIP.
-2. Open your existing Triform Wellness repository in VS Code.
-3. Copy the **contents** of the extracted `TriformWellness` folder into the repository root (where the current `index.html` is). Replace matching files. Do not place the outer folder inside your repository.
-4. Review the changes in VS Code Source Control, commit them, and select **Sync Changes** / **Push**.
-5. Keep the existing GitHub Pages branch, root-folder setting, and custom domain. `CNAME` is preserved as `www.triformwellness.com`. If you use a separate demo repository without that domain, remove `CNAME` from that separate repository first.
-6. After GitHub Pages finishes deploying, reload the website on your iPhone. If the old design is cached, close the tab and reopen it.
-
-If you prefer the terminal, from your existing repository after copying:
+Install the dependencies from the included lockfile:
 
 ```sh
-git add .
-git commit -m "Add online coaching pricing and promo image"
-git push
+npm ci
 ```
 
-## What changed
+Start the development server:
 
-- Refreshed landing section with readable headline, service links, booking, and existing photography.
-- Compact branded header and desktop navigation, with bottom tabs on phones/tablets and iPhone safe-area padding. No burger menu or general Book tab; profiles stay on the homepage.
-- Roman’s profile, using his supplied bio and his original high-resolution portrait. No filters, retouching, AI face generation, or extra credentials.
-- Osteopathy between stretch therapy and personal training, both in cards and Explore Our Services.
-- Service cards grow with their content; no nested card scrollbars.
-- Jane booking for Roman’s osteopathy only, linked from Roman’s sections and Contact. The landing section leads to Explore Services.
-- Jane osteopathy option and the existing integrated Calendly free consultation calendar on Contact. The original floating Calendly consultation badge code is preserved.
-- Updated Triform Wellness Instagram link throughout.
-- Subtle reveal and tab transitions, with reduced-motion support.
-- Consistent navigation on the retained reviews and shop pages. Original merchandise product IDs and checkout remain intact.
+```sh
+npm run dev
+```
 
-## Booking destinations
+Open the local URL printed in the terminal. Stop the server with **Ctrl+C**.
 
-Roman’s osteopathy: https://triformwellness.janeapp.com/#/discipline/2/treatment/2
+## Build and preview
 
-Free consultation: https://calendly.com/triformwellness/30min
+Build the production website:
 
-Instagram: https://www.instagram.com/triformwellness?srtk=MXJ3MGJoNDN0MXlwdw==
+```sh
+npm run build
+```
 
-The supplied Jane URL selects a discipline and treatment. It does not contain a practitioner ID. It is used exactly as supplied. If Jane later provides a Roman-specific practitioner deep link, replace the Jane URL in `index.html`, `services.html`, and `contact.html`.
+The generated website is in `dist/`. To check that build locally:
 
-## Where to edit
+```sh
+npm run preview
+```
 
-- `index.html`: landing section, service highlights, all three team profiles.
-- `services.html`: four service cards, accessible service tabs, and online coaching pricing.
-- `contact.html`: booking options, phone, email, and Instagram.
-- `reviews.html` / `shop.html`: retained client review images and merchandise.
-- `assets/css/site.css`: current shared design and responsive styles.
-- `assets/css/coaching.css`: online coaching and pricing styles.
-- `assets/js/site.js`: current menu, tabs, and reveal enhancements.
-- `assets/images/roman.jpg`: the supplied original portrait, preserved byte-for-byte.
-- `assets/images/online-coaching.jpg`: the supplied online coaching promo image.
-- `assets/fonts/FONT-LICENSE.txt`: license for the small self-hosted heading font.
+Open the URL printed in the terminal.
 
-Original image/video assets and legacy CSS/JS are retained for compatibility. Updated pages use `site.css` and `site.js`, with `coaching.css` on the Services page, plus the Stripe checkout script on the shop page. The original Calendly floating badge remains on all pages, with the integrated calendar on Contact. Videos, remote font kits, and jQuery do not load on the main pages.
+## Project map
 
-This is the public business website update. It adds no account/login or client portal behavior.
+| Path | Contents |
+| --- | --- |
+| `src/main.jsx` | React pages, navigation, and interface components |
+| `src/styles.css` | TFW colours, typography, responsive layouts, and transitions |
+| `src/content.js` | Services, team information, client reviews, prices, and booking links |
+| `src/ReviewShowcase.jsx` | Swipeable reviews carousel with keyboard controls |
+| `src/review-showcase.css` | Reviews presentation and responsive styling |
+| `public/` | Website images, fonts, and other static assets |
+| `index.html` | Application entry page and website metadata |
+| `package.json` | Development and build commands |
+| `package-lock.json` | Locked dependency versions used by `npm ci` |
+| `vercel.json` | Vercel hosting configuration, when included |
+
+The full source package includes the assets and `package-lock.json`. It excludes `node_modules`; `npm ci` recreates that folder.
+
+## Current preview updates
+
+The home page uses the supplied gym photo. Reviews replaces People in the primary navigation; coach profiles remain accessible from the home page and footer. Reviews can be browsed using touch, keyboard, and on-screen controls.
+
+## Online coaching packages
+
+| Package | Price | Commitment |
+| --- | --- | --- |
+| Custom Programs | $100/month | 3 months |
+| Complete Online Coaching | $200/month | 3 months |
+
+Package features and prices are editable in `src/content.js`. Both plans use the existing consultation flow. Displaying these packages does not create coaching subscriptions or collect payments.
+
+## Existing booking and checkout
+
+- **Free consultation:** the original Calendly booking destination is preserved.
+- **Osteopathy:** Roman's existing Jane booking destination is preserved.
+- **Merchandise:** the existing public Stripe Buy Button configuration is preserved. Merchandise checkout uses the original Stripe buttons.
+
+No environment variables are required for this website. The Stripe publishable key is intentionally public; no secret API key is included or required.
+
+## Routes
+
+The website uses hash routes such as `#/services/online`. Navigation happens within the React application. These routes support direct links and browser refresh on standalone static hosting because the server always receives the same application entry URL.
+
+## Publish to Vercel after approval
+
+No GitHub push is needed to review the hosted design preview.
+
+After approving the design:
+
+1. Create a new GitHub repository for the redesign and add the source files, including `package-lock.json` and `public/`. Keep `node_modules` out of the repository.
+2. In Vercel, choose **Add New → Project** and import that repository.
+3. Select the **Vite** framework preset if Vercel does not detect it automatically.
+4. Set the build command to `npm run build` and the output directory to `dist`.
+5. Leave environment variables empty, then deploy.
+6. Check the deployed pages, coaching packages, booking destinations, and merchandise links before making any custom-domain changes.
+
+The original TFW repository and domain can stay as they are while the redesigned site is being reviewed.
