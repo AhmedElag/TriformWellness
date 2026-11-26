@@ -17,7 +17,14 @@
   window.addEventListener('hashchange', updateNavigation);
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const panels = [...document.querySelectorAll('[role="tabpanel"]')];
-  const fromHash = () => tabs.find(t => t.getAttribute('href') === window.location.hash);
+  const fromHash = () => {
+    const direct = tabs.find(t => t.getAttribute('href') === window.location.hash);
+    if (direct) return direct;
+    // A shared link to pricing must also open its containing service tab.
+    const target = document.getElementById(window.location.hash.slice(1));
+    const panel = target?.closest('[role="tabpanel"]');
+    return panel && tabs.find(t => t.getAttribute('aria-controls') === panel.id);
+  };
   const selectTab = (tab, updateHash = false) => {
     if (!tab) return;
     const id = tab.getAttribute('aria-controls');
@@ -56,7 +63,11 @@
       });
     }
     window.addEventListener('hashchange', () => selectTab(fromHash()));
-    if (fromHash()) requestAnimationFrame(() => document.querySelector('#explore').scrollIntoView({ block: 'start' }));
+    if (fromHash()) requestAnimationFrame(() => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      const section = target?.getAttribute('role') === 'tabpanel' ? document.querySelector('#explore') : target;
+      section?.scrollIntoView({ block: 'start' });
+    });
   }
   // Animate each section once, using opacity and transforms only. Never hide content without an observer.
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
