@@ -57,6 +57,12 @@ The full source package includes the assets and `package-lock.json`. It excludes
 
 The home page uses the supplied gym photo. Reviews replaces People in the primary navigation; coach profiles remain accessible from the home page and footer. Reviews can be browsed using touch, keyboard, and on-screen controls.
 
+## Portrait framing
+
+Idris and Moe use individual chest-up crops on the homepage and team page. The crop is defined relative to the frame height, keeping their faces at the same vertical position on phones, tablets, and desktop screens. Roman's framing is unchanged.
+
+The final block in `src/styles.css` controls these portraits. `--portrait-height` controls zoom and `--portrait-top` controls vertical positioning. No image files were changed. Homepage hover adds a small zoom only for devices with a mouse; reduced-motion preferences remain respected.
+
 ## Online coaching packages
 
 | Package | Price | Commitment |
@@ -77,6 +83,10 @@ No environment variables are required for this website. The Stripe publishable k
 ## Routes
 
 The website uses hash routes such as `#/services/online`. Navigation happens within the React application. These routes support direct links and browser refresh on standalone static hosting because the server always receives the same application entry URL.
+
+## Full source package
+
+Extract the ZIP and open its `TriformWellness` folder in VS Code. The package includes all source files, images, local fonts and licences, the dependency lockfile, and a production build in `dist/`. Use `npm ci` and `npm run dev` to edit the website. Use `npm run build` after making changes.
 
 ## Publish to Vercel after approval
 

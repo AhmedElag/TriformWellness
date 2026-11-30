@@ -21,3 +21,55 @@
 
 /* Readable controls and visible keyboard focus at every size. */
 .header-book{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:.875rem}.service-name{font-size:.875rem}.service-detail:focus-visible{outline:3px solid #4b8650;outline-offset:8px;border-radius:16px}@media(max-width:900px){.mobile-nav a{font-size:.875rem;min-height:59px}}
+/* Crop by frame height so the face and chest stay in the same position at every size.
+   Each source photo needs its own crop; Roman keeps his existing framing. */
+.person-idris .person-photo,
+.profile-image.person-idris {
+  --portrait-height: 200%;
+  --portrait-top: -60%;
+  --portrait-origin: 55%;
+  position: relative;
+}
+
+.person-moe .person-photo,
+.profile-image.person-moe {
+  --portrait-height: 160%;
+  --portrait-top: -33.333333%;
+  --portrait-origin: 52.083333%;
+  position: relative;
+}
+
+.person-idris .person-photo img,
+.person-moe .person-photo img,
+.profile-image.person-idris img,
+.profile-image.person-moe img {
+  position: absolute;
+  top: var(--portrait-top);
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: var(--portrait-height);
+  transform: translateX(-50%);
+  transform-origin: 50% var(--portrait-origin);
+}
+
+/* Preserve the square crop on wide phones without stretching either photo. */
+@media (max-width: 600px) {
+  .profile-image.person-idris,
+  .profile-image.person-moe {
+    max-height: none;
+  }
+}
+
+/* Touch browsers may emulate hover after a tap; keep the crop centered. */
+.person-preview.person-idris:hover .person-photo img,
+.person-preview.person-moe:hover .person-photo img {
+  transform: translateX(-50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .person-preview.person-idris:hover .person-photo img,
+  .person-preview.person-moe:hover .person-photo img {
+    transform: translateX(-50%) scale(1.025);
+  }
+}
