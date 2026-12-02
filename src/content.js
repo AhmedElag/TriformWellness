@@ -39,14 +39,14 @@ export const team = [
     role: 'Co-founder · Training & stretch therapy',
     credentials: ['Bachelor’s in Kinesiology, U of T', 'Certified Fascia Stretch Therapist', 'Certified Personal Trainer'],
     bio: 'Personalized training and recovery with a focus on mobility, strength, and well-being.',
-    image: '/images/idris.webp',
+    image: '/images/idris.jpeg',
   },
   {
     id: 'moe', name: 'Moe', displayName: 'Coach Moe',
     role: 'Co-founder · Training & stretch therapy',
     credentials: ['Certified Personal Trainer', 'Certified Fascia Stretch Therapist', 'DTS Certified Specialist'],
     bio: 'Effective training and tailored recovery, shaped around your goals.',
-    image: '/images/moe.webp',
+    image: '/images/moe.jpeg',
   },
   {
     id: 'roman', name: 'Roman', displayName: 'Roman',

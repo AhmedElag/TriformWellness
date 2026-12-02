@@ -25,17 +25,17 @@
    Each source photo needs its own crop; Roman keeps his existing framing. */
 .person-idris .person-photo,
 .profile-image.person-idris {
-  --portrait-height: 200%;
-  --portrait-top: -60%;
-  --portrait-origin: 55%;
+  --portrait-height: 135%;
+  --portrait-top: -13%;
+  --portrait-origin: 46.666667%;
   position: relative;
 }
 
 .person-moe .person-photo,
 .profile-image.person-moe {
-  --portrait-height: 160%;
-  --portrait-top: -33.333333%;
-  --portrait-origin: 52.083333%;
+  --portrait-height: 135%;
+  --portrait-top: -23%;
+  --portrait-origin: 54.074074%;
   position: relative;
 }
 

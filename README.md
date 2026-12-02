@@ -59,9 +59,9 @@ The home page uses the supplied gym photo. Reviews replaces People in the primar
 
 ## Portrait framing
 
-Idris and Moe use individual chest-up crops on the homepage and team page. The crop is defined relative to the frame height, keeping their faces at the same vertical position on phones, tablets, and desktop screens. Roman's framing is unchanged.
+Idris and Moe use individual chest-up crops on the homepage and team page. The crop is defined relative to the frame height, keeping their faces at the same vertical position on phones, tablets, and desktop screens. Roman's framing is unchanged. Idris and Roman now have softened portrait backgrounds to match Moe; Moe's supplied photo is unchanged.
 
-The final block in `src/styles.css` controls these portraits. `--portrait-height` controls zoom and `--portrait-top` controls vertical positioning. No image files were changed. Homepage hover adds a small zoom only for devices with a mouse; reduced-motion preferences remain respected.
+The final block in `src/styles.css` controls these portraits. `--portrait-height` controls zoom and `--portrait-top` controls vertical positioning. The supplied December 2 hoodie portraits are included as `public/images/idris.jpeg` and `public/images/moe.jpeg`. Homepage hover adds a small zoom only for devices with a mouse; reduced-motion preferences remain respected.
 
 ## Online coaching packages
 
